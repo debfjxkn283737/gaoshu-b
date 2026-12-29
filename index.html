@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6b5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="高数B卷">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAIpklEQVR42u1daWxUVRQ+b9Y3W5nS1tIWaG2RIqIgVMQqakmoQNiiQeGH0WjcMFFiTNTEqAkmggb9pYG4EGIxUSCARMEalhiTKju2LK2thUKnFFraaTv7zHv+MBHCvOXWkqjvfF/6hztvSO6Z753v3HvOPVfy195HAKAFG0wAgBwAyAHcODhIkmAFAJ4DADmAGycrMAKgRw6wA4CsAJAVAJ4DQMzxH0HA66uZUVV9+9TK0tLSMUUBr8/ldMaTiUgs1tXT094VOn22/eDJpuO/N6fSacvMWvIveAC/vQHKiopfWrZi8ewHZJfL9OGhWKz+14ZNu3cdOXPaGp4D0IbL6Xx1xePPLn3EYbcLfsXv8Tz84JyMkrEMOSArGijOL9j45ju33Vz+z/yxNayK1YoGKkrGbnl37U25o0cg11itWBFjC276ZvWaETHDMqsVOI5rIbtcn73xVuHovJHG+UjZWw9vPPHUlPIKGjk1LGFVyMpVTJ846ckFi2EHLGU18NZTz9i03vgDx458vmtH0x9t4chQcX7B/Fn3vrxsud/rRW6FC2pnzppReWv2+Cfbt7z35ca//3muu2v9zq0/Hv5l6+r384NBy69WJPwRSS8sXZZtnaMtZ9bWbcp+uK2zc+WHa1RVNdzn+N//IeYgIpo6YWLVJA23sX7HNkWHAQ1NjVv37yWLZ2XhNSRaMfehbNMkUsm9Rw8ZfGvd13XaaTarmAUBKbmczkXVs7PHj7U0J1Mpgy929lwuf2wJUvZWxv1Tp+f4fNnjbaFO5sbBaoVqZ96tOX7hcjdz4yAgpZo7qzTHByJRbIKxfjsqikvG6GRS4skkZIX1y1F9+x16H2WUDGSFmOdTdE1js6H6nDWmTZio95GdPTlYp+z9Hk9FcYmuaRzc6xlYvxyV40ol/Z8fssK6Eqxy3Hgj09hsEmIOtrhl7DiDT50OB2IOvq9H2Zhig089bhkxB1+MLywkw2JjLGX5YlyBETk8LjdkhenMg36/x23088tuF/MdUr65lTGj88nkDIvMPLfCV1YKzc60edwuyArTmRvVjhMRkU/2QFaYGiDoC5DJ5roXssIUuQETcuQwOLYEWdHGKJ+fTFo9eVHPwRQBj8ecHCgT5Dlznxk5vG7ZYXekMxnICjEs5jB9JsfnuzI4AFlhB49bNieH14eYgyPcTqdA0OpDyp5Ydngyz6uN8vs5Z+35VoLJAp4j6PNLkBWGECn0Mt0LgaxYdOZ2h0han7OsMPYcAk2rmXsOvuRwOOwiMQdyKxwhcqAtGAhwTq/w3T6XBCae6w9wztrzlRVJINJknrVHZx+z7XMJASk8B3IriDmGBZ8s2232jKJAVgDSLPnpjwxBVgDUg4Ecw6sm9CK3AhiUGUvwHIAG/LKHICuA/tEmyAozqKSK1iGzrWpgG3GoiiriN/2yLEFW4DlI5/QKYg52ENz35ByQ8o05FDFyeGUZS1l2SAuSw+2GrPCTFbFDsJzbxvFNvCU17+7T9BwSUvbMkBL0HG6+beP4ykoynaIbdDAOsmI5cqTEyOHi242Us+dIix3Gd6FMkB0SKXFZkSArvBBPJUU9B2QF5CDcugJZ+QuxpCA57JAVkEPvMi+7zSYpqkqQFT6IJhJ049q8gBwW8xwJ4TYvdmJaCSZJIIdZmxemVuLrOSKJuKiNuF4wyzjmiAvLCldy8F2tDCViw/AcEvY5eMmKqOeQbDaeVmIcc8Rjwg2iCLLCC4PxOGQFsqJHjthwegBBVliRIxYlALKis1qJq6oqtLvF1HFwPg6pquL7YEjZs8NANCp22pGp62DdMC4cixZTHrgBWdEiRzQC7QA5RkQOlWWlD/eGcWGx1axCREjZw3PAc4AcV1crIAd6gumQQ1BWFEVCzEFIr5BOmxfEHPAcNIJmDSCHxQLSqJjnyGApC1nR9xyQFciKFjPSCpayLEs6zD1HPJki1HMwRCQZzyiK8QWz8VQSDeOYYigeH2V4F1MsmUTDOLbkiJkWjEFWsGDRZw86++DELI3sSC1iDnaeoz8aQWcfHG3SRl80AlmBrBBKCUGO4ZGjd3AQl/EQ14aTJhug3YNhXMZD6CmoTY5wP1/Pwfw+atNWtd3hPgmywtRzGJIjmkz0DA1CVuA5NHC+t4dwqIn4tqo1Ise53kuEFgxskVKMbl35/WIXZ/tw3z7PKEZVXi3dIc724S4rxvdSN3eFICuMyaEqBkuVtsusZQWeQ/fYQdOFDralxYg5iIjS+jHH8Y525sbhLitO/esyGv5oYW4c7rLicbn0AtXD7a2EhnGc5x+QtUvPD7W3RhnXnUNWiIjG5+VrjtefOsHcMpAVKi8oJK1uLfVNx4nQh9QSeHHO/FdqF2WPP7Z+3eGzbQZfrJ5QqRGKtrV0hftADquk7HUm8eq8Jcs3fKT3paqyisKcYPb4liMNzCsZWMjKXWUTllXdo+tvauZlD3YP9H/feBTMsE4lmMEs3l70aMvF0G8Xzl03/vyDtfdPnJz9/Bc/78tkMvAb1ok5yHAnY/OzqzYcqN/dePR8X6/scFYWlTxRXTNvyrTsh7vCfXUNP4EWFisTNJqFx+laNXfhqrkLTf+XD/bsTGTSCDiwlL0e+5ubvj1xGHYAOa7HxXD/69s2ww5W3CEd2SyiycTKrz7tjQxiVxS5leuZ8fSm9b9d6IAp2K1WjBHq73uubsPprk5QAYk3ujaBsv34wdXfbRtk3LuHhazsOXmiMCc4f8qduV4fCRQV72tu+nj/D02h87yvnDYL5PJfe8Yyk7HbbJOLxlaVVkwuKinLKygOjva7ZdnpTCuZSCLR2X+l9dLFg2dbDzSfujw0gN+el6xkVKUx1NEY6sD99IR9DgAxBwBZASArAMgBIGUPoBIMgKwAAFYrAPY5AMgKAFkBICsAZAWArADwHABiDgCyAgCQFQDkAJCyB+A5AJAD+NeLfSArgA7+BE00gQCmUfYvAAAAAElFTkSuQmCC">
+<title>《高等数学（一）》巩固练习 · B 卷</title>
+<style>
+:root{
+  --paper:#f7f5ef; --card:#fffdf9; --ink:#1b2130; --ink2:#3b4354; --muted:#79828f;
+  --line:#e7e2d7; --accent:#0f6b5c; --accent-d:#0b4f45; --accent-soft:#e6f2ee;
+  --ok:#1a7f4b; --ok-soft:#e9f7ef; --bad:#b3261e; --bad-soft:#fdeceb;
+  --star:#c08a2e; --radius:14px;
+  --shadow:0 1px 2px rgba(22,28,40,.05), 0 10px 26px -18px rgba(22,28,40,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:
+    radial-gradient(1100px 560px at 8% -8%, #eef4f0 0%, rgba(238,244,240,0) 60%),
+    radial-gradient(900px 520px at 102% 2%, #f4efe3 0%, rgba(244,239,227,0) 58%),
+    var(--paper);
+  font:400 15.5px/1.78 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.app{display:grid;grid-template-columns:292px minmax(0,1fr);gap:26px;max-width:1290px;margin:0 auto;padding:24px 26px 90px}
+
+/* ---------- math ---------- */
+.m{font-family:"Cambria Math",Cambria,"Latin Modern Math","Times New Roman",Georgia,serif;font-size:1.06em;white-space:nowrap;letter-spacing:.1px}
+.m .op{font-style:normal}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.9em;line-height:1.2;transform:translateY(.1em)}
+.f>.n{padding:0 .3em .05em;border-bottom:1.2px solid currentColor}
+.f>.d{padding:.05em .3em 0}
+.i{font-size:1.18em;margin:0 .1em}
+.i>.l{display:inline-flex;flex-direction:column;font-size:.54em;line-height:1.08;vertical-align:middle;margin-left:.02em;font-style:normal}
+.i>.l>span{display:block}
+.lp{font-style:normal}
+.lp>.s{display:inline-block;vertical-align:-.56em;font-size:.57em;margin-left:.2em;letter-spacing:0}
+.rad{border-top:1.2px solid currentColor;padding:0 .1em}
+.cases{display:inline-grid;gap:1px;padding:.06em 0 .06em .58em;margin:0 .15em;border-left:2px solid #98a0ac;border-radius:9px 0 0 9px;vertical-align:middle;font-size:.95em;line-height:1.5}
+.cases>span{display:block}
+.blank{display:inline-block;min-width:5em;border-bottom:1.3px solid #b9b3a5;transform:translateY(-.1em)}
+.ue{display:inline-block;vertical-align:middle;line-height:1;position:relative;width:.55em;height:1.05em}
+.ue:before,.ue:after{content:"";position:absolute;left:0;right:0}
+.ue:before{bottom:.16em;border-top:1.4px solid currentColor}
+.ue:after{top:0;bottom:.16em;border-left:1.1px solid currentColor;border-right:1.1px solid currentColor}
+
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 15px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#0f6b5c,#083f37);color:#eafaf5;display:grid;place-items:center;font:600 20px/1 Georgia,serif;box-shadow:0 6px 14px -8px rgba(15,107,92,.9);flex:none}
+.brand-t{font-weight:650;letter-spacing:.2px}
+.brand-s{font-size:12.5px;color:var(--muted);margin-top:-2px}
+.score-top{display:flex;align-items:baseline;gap:4px}
+.score-top b{font:700 30px/1 "Segoe UI",system-ui;color:var(--accent-d);letter-spacing:-.5px}
+.score-top span{color:var(--muted);font-size:13px}
+.bar{height:7px;border-radius:99px;background:#eee9df;overflow:hidden;margin:10px 0 7px}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#12866f,#0f6b5c);transition:width .35s ease}
+.mini{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.nav h4{margin:0 0 8px;font-size:12px;letter-spacing:1.2px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;color:var(--ink2);text-decoration:none;font-size:14px;transition:background .18s}
+.nav a:hover{background:#f4f1e9}
+.nav a .cnt{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav a.done .cnt{color:var(--ok)}
+.btn{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:11px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;transition:.18s;margin-top:8px}
+.btn:hover{border-color:#cfc8b8;background:#fbf9f3}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+.hint{font-size:12px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2);margin-top:10px;cursor:pointer;user-select:none}
+.chk input{accent-color:var(--accent);width:15px;height:15px}
+
+/* ---------- main ---------- */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 28px 24px;color:#f0fbf7;
+  background:linear-gradient(135deg,#0c3f38 0%,#0f6b5c 52%,#16806c 100%);
+  box-shadow:0 24px 46px -30px rgba(10,60,52,.9)}
+.hero:after{content:"";position:absolute;inset:0;background:
+  radial-gradient(420px 200px at 88% -20%, rgba(255,255,255,.16), transparent 70%),
+  radial-gradient(300px 160px at 0% 120%, rgba(255,255,255,.08), transparent 70%);pointer-events:none}
+.hero h1{margin:0;font-size:26px;letter-spacing:.5px;font-weight:650}
+.hero p{margin:8px 0 0;font-size:13.5px;color:#c9e7de;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.chip{font-size:12.5px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:#e8f8f2}
+.chip b{font-weight:650}
+
+.tips{margin:16px 0 4px;padding:13px 16px;border:1px dashed #d7d0c0;border-radius:13px;background:#fdfbf4;font-size:13.5px;color:#5d5647}
+.tips b{color:#3f4a3c}
+
+.section{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 4px 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.sec-head h2{margin:0;font-size:19px;letter-spacing:.4px}
+.sec-note{font-size:12.5px;color:var(--muted)}
+
+.q{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 15px;margin-bottom:11px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
+.q:hover{border-color:#dcd5c6}
+.q.marked{border-color:#e7cf9b;box-shadow:0 0 0 3px #fbf3df, var(--shadow)}
+.q-head{display:flex;gap:11px;align-items:flex-start}
+.q-no{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:8px;background:var(--accent-soft);color:var(--accent-d);font:600 13px/26px "Segoe UI",system-ui;text-align:center;margin-top:2px}
+.q-stem{flex:1;font-size:15.6px;line-height:1.85}
+.star{flex:none;border:0;background:none;cursor:pointer;font-size:17px;line-height:1;color:#ded7c6;padding:3px 4px;transition:.16s}
+.star:hover{color:#d9b569;transform:scale(1.12)}
+.q.marked .star{color:var(--star)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0 37px}
+@media (max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #e8e3d8;border-radius:11px;padding:8px 12px;font:inherit;font-size:15px;color:var(--ink2);cursor:pointer;transition:.16s;min-height:44px}
+.opt:hover{border-color:#cdc6b4;background:#fcfaf4}
+.opt:focus{outline:none}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fill-in:focus-visible{outline:none}
+.mini-btn:focus{outline:none}
+.mini-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt .k{flex:none;width:22px;height:22px;border-radius:7px;background:#f1eee5;color:#6b6455;display:grid;place-items:center;font:600 12.5px/1 "Segoe UI",system-ui}
+.opt .v{flex:1}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt.picked .k{background:var(--accent);color:#fff}
+.opt.right{border-color:#8fceac;background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#e6a19c;background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.judge{display:flex;gap:9px;margin:12px 0 0 37px;max-width:330px}
+@media (max-width:700px){.judge,.opts,.fillrow,.actions,.sol,.fb,.reveal,.parts{margin-left:0}}
+
+.fillrow{display:flex;align-items:center;gap:10px;margin:13px 0 0 37px;flex-wrap:wrap}
+.fill-in{flex:1;min-width:200px;max-width:430px;border:1px solid #e2ddcf;border-radius:10px;padding:9px 12px;font:inherit;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px;background:#fff;transition:.16s}
+.fill-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,107,92,.12)}
+.fill-in.ok{border-color:#8fceac;background:#f4fbf7}
+.fill-in.bad{border-color:#e6a19c;background:#fef6f5}
+.actions{display:flex;gap:8px;margin:9px 0 0 37px;flex-wrap:wrap}
+.mini-btn{border:1px solid #e2ddcf;background:#fff;color:var(--ink2);border-radius:9px;padding:6px 13px;font:inherit;font-size:13.5px;cursor:pointer;transition:.16s}
+.mini-btn:hover{border-color:#cdc6b4;background:#fcfaf4}
+.mini-btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini-btn.solid:hover{background:var(--accent-d)}
+
+.fb{margin:10px 0 0 37px;font-size:14px;min-height:0}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.reveal{display:none;margin:10px 0 0 37px;padding:12px 14px;border-radius:11px;background:#f8f6ee;border:1px solid #ece7da;font-size:14.4px;line-height:1.85;color:#414a58}
+.reveal.open{display:block}
+.reveal b{color:var(--accent-d);font-weight:650}
+.reveal .ansline{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed #ddd6c5}
+.sol{margin:11px 0 0 37px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:12px 0 0 37px}
+@media (max-width:760px){.parts{grid-template-columns:1fr}}
+.part{display:flex;gap:8px;font-size:15.4px;line-height:2}
+.part .pl{color:var(--muted);flex:none}
+
+body.filter-marked .q:not(.marked){display:none}
+body.filter-marked .section:not(:has(.q.marked)){display:none}
+
+footer{margin:44px 4px 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;padding:12px 12px 64px;gap:12px}
+  .side{position:static!important;max-height:none!important;overflow:visible!important;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+  .side .panel{padding:11px 13px}
+  .side .nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .side .nav h4{margin:0 4px 0 0}
+  .side .nav a{padding:4px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+  .side .nav a .cnt{display:none}
+  .side .tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .side .tools .chk{flex:1 1 100%;margin:0}
+  .side .tools .btn{flex:1 1 30%;margin-top:0;width:auto}
+  .side .tools .hint{flex:1 1 100%;margin:2px 0 0}
+  .q{padding:13px 14px 12px}
+  .q-stem{font-size:15.2px}
+  .hero{padding:20px 18px}
+  .hero h1{font-size:22px}
+  .opts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .opts{grid-template-columns:1fr}
+  .parts{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}
+  .q-stem{font-size:14.6px}
+  .m{font-size:1em}
+  .judge,.fillrow,.actions,.sol,.fb,.reveal,.parts{margin-left:0}
+}
+
+@media print{
+  .side,.star,.actions,.mini-btn,.tips,.chk,.fb{display:none!important}
+  body{background:#fff}
+  .app{display:block;max-width:none;padding:0}
+  .hero{background:#fff;color:#000;box-shadow:none;border:0;padding:0 0 10px}
+  .hero p,.chip{color:#333}
+  .chip{border-color:#bbb;background:#fff}
+  .q{box-shadow:none;border-color:#ddd;break-inside:avoid;page-break-inside:avoid}
+  .reveal{display:block!important;background:#fff;border-color:#e5e5e5}
+  body.print-blank .reveal{display:none!important}
+  .section{page-break-before:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="panel brand">
+      <div class="logo">∫</div>
+      <div>
+        <div class="brand-t">高等数学（一）</div>
+        <div class="brand-s">巩固练习 · B 卷</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="score-top"><b id="score">0</b><span>/ 100 分</span></div>
+      <div class="bar"><i id="progbar"></i></div>
+      <div class="mini"><span id="progtxt">0 / 40 题</span><span id="timer">00:00</span></div>
+    </div>
+
+    <div class="panel nav" id="nav">
+      <h4>跳转</h4>
+    </div>
+
+    <div class="panel tools">
+      <label class="chk"><input type="checkbox" id="onlyMarked"> 只看我标星的题</label>
+      <button class="btn" id="printBtn">打印（含答案）</button>
+      <button class="btn" id="printBlankBtn">打印空白卷</button>
+      <button class="btn" id="resetBtn">重新开始</button>
+      <p class="hint">作答自动保存在本机浏览器；刷新不丢失。</p>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h1>《高等数学（一）》巩固练习 · B 卷</h1>
+      <p>适用范围：2026 级数据科学与大数据技术 1-6 班、人工智能（大模型开发与应用）1-2 班。本卷与原练习卷考点一一对应，数值全部更换，用于巩固。</p>
+      <div class="chips">
+        <span class="chip">满分 <b>100</b> 分</span>
+        <span class="chip">建议 <b>90</b> 分钟</span>
+        <span class="chip">共 <b>47</b> 小题</span>
+        <span class="chip">单选 20 · 填空 10 · 判断 10 · 简答 7</span>
+      </div>
+    </header>
+
+    <div class="tips">
+      <b>做题提示：</b>选择题点击选项即判分；填空题输入后按 <b>Enter</b> 或点“检查”；判断题点“正确 / 错误”。
+      答错会自动展开解析，也可手动点“看答案”。点卡片右上角 <b>★</b> 可标记待复习的题。
+    </div>
+
+    <div id="paper"></div>
+
+    <footer>
+      本卷为巩固练习，非考试卷。命题结构参照《高等数学（一）》练习题（4 大题、47 小题）：定义域与同一函数、数列极限、极限性质与重要极限、连续与间断点、导数与切线法线、单调性与凹凸性、微分方程阶数、原函数与积分、定积分与面积、一阶线性微分方程。
+    </footer>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* ============ 数据 ============ */
+const PAPER = {
+  sections: [
+    {
+      id: "s1", name: "一、单项选择题", note: "每题 2 分，共 40 分", type: "choice", score: 2, scored: true,
+      items: [
+        {
+          stem: '函数 <span class="m">f(x)=<span class="op">ln</span>(3&minus;x)+<span class="f"><span class="n">1</span><span class="d">x&minus;1</span></span></span> 的定义域为（　）',
+          options: [
+            '<span class="m">(&minus;&infin;,3)</span>',
+            '<span class="m">(&minus;&infin;,1)&cup;(1,3)</span>',
+            '<span class="m">(1,3)</span>',
+            '<span class="m">[1,3)</span>'
+          ],
+          answer: 1,
+          explain: '对数要求 <span class="m">3&minus;x&gt;0</span>，即 <span class="m">x&lt;3</span>；分式要求 <span class="m">x&minus;1&ne;0</span>，即 <span class="m">x&ne;1</span>。合并得 <span class="m">(&minus;&infin;,1)&cup;(1,3)</span>。'
+        },
+        {
+          stem: '下面各组函数中为同一个函数的是（　）',
+          options: [
+            '<span class="m">g(x)=<span class="op">ln</span> e<sup>3x</sup></span> 与 <span class="m">h(x)=3x</span>',
+            '<span class="m">g(x)=<span class="op">arcsin</span>(<span class="op">sin</span>3x)</span> 与 <span class="m">h(x)=3x</span>',
+            '<span class="m">g(x)=&radic;<span class="rad">x<sup>6</sup></span></span> 与 <span class="m">h(x)=x<sup>3</sup></span>',
+            '<span class="m">g(x)=<span class="f"><span class="n">x<sup>2</sup>&minus;9</span><span class="d">x&minus;3</span></span></span> 与 <span class="m">h(x)=x+3</span>'
+          ],
+          answer: 0,
+          explain: '同一函数要求<b>定义域相同、对应法则相同</b>。A：<span class="m"><span class="op">ln</span> e<sup>3x</sup>=3x</span>，两函数定义域都是 <span class="m">&#8477;</span>。B：<span class="m">x=&pi;/2</span> 时 <span class="m"><span class="op">arcsin</span>(<span class="op">sin</span>(3&pi;/2))=<span class="op">arcsin</span>(&minus;1)=&minus;&pi;/2&ne;3&pi;/2</span>。C：<span class="m">&radic;<span class="rad">x<sup>6</sup></span>=|x<sup>3</sup>|</span>，不恒等于 <span class="m">x<sup>3</sup></span>。D：<span class="m">g</span> 在 <span class="m">x=3</span> 处无定义。'
+        },
+        {
+          stem: '当 <span class="m">n&rarr;&infin;</span> 时，下列数列中收敛的是（　）',
+          options: [
+            '<span class="m">x<sub>n</sub>=3n</span>',
+            '<span class="m">x<sub>n</sub>=(&minus;1)<sup>n</sup>&middot;n</span>',
+            '<span class="m">x<sub>n</sub>=<span class="f"><span class="n">3n+1</span><span class="d">n</span></span></span>',
+            '<span class="m">x<sub>n</sub>=<span class="op">cos</span> n</span>'
+          ],
+          answer: 2,
+          explain: '<span class="m"><span class="f"><span class="n">3n+1</span><span class="d">n</span></span>=3+<span class="f"><span class="n">1</span><span class="d">n</span></span>&rarr;3</span>。A、B 无界发散；D 在 <span class="m">[&minus;1,1]</span> 内无限振荡，不收敛。'
+        },
+        {
+          stem: '若 <span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;x<sub>0</sub></span></span>f(x)=B</span>，则下列说法<b>错误</b>的是（　）',
+          options: [
+            '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;x<sub>0</sub><sup>+</sup></span></span>f(x)=B</span>',
+            '<span class="m">f(x<sub>0</sub>)=B</span>',
+            '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;x<sub>0</sub><sup>&minus;</sup></span></span>f(x)=B</span>',
+            '左极限与右极限相等'
+          ],
+          answer: 1,
+          explain: '极限只取决于 <span class="m">x<sub>0</sub></span> 的<b>去心邻域</b>，与 <span class="m">f(x<sub>0</sub>)</span> 是否有定义、取何值无关。例如 <span class="m">f(x)=<span class="f"><span class="n">x<sup>2</sup>&minus;1</span><span class="d">x&minus;1</span></span></span> 在 <span class="m">x=1</span> 处极限为 2，但 <span class="m">f(1)</span> 无定义。'
+        },
+        {
+          stem: '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span>(1&minus;2x)<sup>1/x</sup>=</span>（　）',
+          options: [
+            '<span class="m">e</span>',
+            '<span class="m">e<sup>&minus;2</sup></span>',
+            '<span class="m">0</span>',
+            '<span class="m">1</span>'
+          ],
+          answer: 1,
+          explain: '令 <span class="m">u=&minus;2x&rarr;0</span>，则 <span class="m">(1&minus;2x)<sup>1/x</sup>=[(1+u)<sup>1/u</sup>]<sup>&minus;2</sup>&rarr;e<sup>&minus;2</sup></span>。'
+        },
+        {
+          stem: '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span><span class="f"><span class="n"><span class="op">sin</span>5x</span><span class="d">x</span></span>=</span>（　）',
+          options: ['<span class="m">5</span>', '<span class="m">1</span>', '<span class="m">0</span>', '不存在'],
+          answer: 0,
+          explain: '<span class="m"><span class="f"><span class="n"><span class="op">sin</span>5x</span><span class="d">x</span></span>=5&middot;<span class="f"><span class="n"><span class="op">sin</span>5x</span><span class="d">5x</span></span>&rarr;5&times;1=5</span>。'
+        },
+        {
+          stem: '函数 <span class="m">f(x)=|x&minus;3|</span> 在 <span class="m">x=3</span> 处（　）',
+          options: ['连续且可导', '连续但不可导', '不连续但可导', '不连续也不可导'],
+          answer: 1,
+          explain: '<span class="m">f</span> 在 <span class="m">x=3</span> 处连续；但左导数 <span class="m">&minus;1</span>、右导数 <span class="m">1</span>，二者不等，故不可导（图形为尖点）。'
+        },
+        {
+          stem: '<span class="m">f(x)=<span class="f"><span class="n">x<sup>2</sup>&minus;9</span><span class="d">x&minus;3</span></span></span>，则 <span class="m">x=3</span> 是 <span class="m">f(x)</span> 的（　）',
+          options: ['可去间断点', '跳跃间断点', '无穷间断点', '振荡间断点'],
+          answer: 0,
+          explain: '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;3</span></span><span class="f"><span class="n">x<sup>2</sup>&minus;9</span><span class="d">x&minus;3</span></span>=<span class="lp"><span class="op">lim</span><span class="s">x&rarr;3</span></span>(x+3)=6</span> 存在，但 <span class="m">f(3)</span> 无定义，故为可去间断点（补定义 <span class="m">f(3)=6</span> 即连续）。'
+        },
+        {
+          stem: '<span class="m">f(x)=</span><span class="cases"><span>x+1，x&lt;0</span><span>0，x=0</span><span>x&minus;2，x&gt;0</span></span>，则 <span class="m">x=0</span> 是（　）',
+          options: ['可去间断点', '跳跃间断点', '无穷间断点', '振荡间断点'],
+          answer: 1,
+          explain: '左极限 <span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0<sup>&minus;</sup></span></span>(x+1)=1</span>，右极限 <span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0<sup>+</sup></span></span>(x&minus;2)=&minus;2</span>，两者都存在但不相等，故为跳跃间断点。'
+        },
+        {
+          stem: '参数方程 <span class="m">x=e<sup>3t</sup><span class="op">cos</span> t</span>，<span class="m">y=e<sup>3t</sup><span class="op">sin</span> t</span>，则 <span class="m"><span class="f"><span class="n">dy</span><span class="d">dx</span></span>=</span>（　）',
+          options: [
+            '<span class="m"><span class="f"><span class="n">3<span class="op">sin</span> t+<span class="op">cos</span> t</span><span class="d">3<span class="op">cos</span> t&minus;<span class="op">sin</span> t</span></span></span>',
+            '<span class="m"><span class="f"><span class="n">3<span class="op">sin</span> t&minus;<span class="op">cos</span> t</span><span class="d">3<span class="op">cos</span> t+<span class="op">sin</span> t</span></span></span>',
+            '<span class="m"><span class="f"><span class="n"><span class="op">sin</span> t+3<span class="op">cos</span> t</span><span class="d"><span class="op">cos</span> t&minus;3<span class="op">sin</span> t</span></span></span>',
+            '<span class="m"><span class="f"><span class="n">3<span class="op">sin</span> t+<span class="op">cos</span> t</span><span class="d">3<span class="op">cos</span> t+<span class="op">sin</span> t</span></span></span>'
+          ],
+          answer: 0,
+          explain: '<span class="m">x&prime;=e<sup>3t</sup>(3<span class="op">cos</span> t&minus;<span class="op">sin</span> t)</span>，<span class="m">y&prime;=e<sup>3t</sup>(3<span class="op">sin</span> t+<span class="op">cos</span> t)</span>，故 <span class="m"><span class="f"><span class="n">dy</span><span class="d">dx</span></span>=<span class="f"><span class="n">y&prime;</span><span class="d">x&prime;</span></span>=<span class="f"><span class="n">3<span class="op">sin</span> t+<span class="op">cos</span> t</span><span class="d">3<span class="op">cos</span> t&minus;<span class="op">sin</span> t</span></span></span>。'
+        },
+        {
+          stem: '曲线 <span class="m">y=3x<sup>2</sup>+2</span> 在点 <span class="m">(1,5)</span> 处的法线方程为（　）',
+          options: [
+            '<span class="m">y=&minus;<span class="f"><span class="n">1</span><span class="d">6</span></span>x+<span class="f"><span class="n">31</span><span class="d">6</span></span></span>',
+            '<span class="m">y=<span class="f"><span class="n">1</span><span class="d">6</span></span>x+<span class="f"><span class="n">31</span><span class="d">6</span></span></span>',
+            '<span class="m">y=&minus;<span class="f"><span class="n">1</span><span class="d">6</span></span>x&minus;<span class="f"><span class="n">31</span><span class="d">6</span></span></span>',
+            '<span class="m">y=<span class="f"><span class="n">1</span><span class="d">6</span></span>x&minus;<span class="f"><span class="n">31</span><span class="d">6</span></span></span>'
+          ],
+          answer: 0,
+          explain: '<span class="m">y&prime;=6x</span>，在 <span class="m">x=1</span> 处切线斜率 6，故法线斜率为 <span class="m">&minus;1/6</span>。由点斜式 <span class="m">y&minus;5=&minus;<span class="f"><span class="n">1</span><span class="d">6</span></span>(x&minus;1)</span>，整理得 <span class="m">y=&minus;<span class="f"><span class="n">1</span><span class="d">6</span></span>x+<span class="f"><span class="n">31</span><span class="d">6</span></span></span>。'
+        },
+        {
+          stem: '曲线 <span class="m">y=x<sup>2</sup></span> 在点 <span class="m">(3,9)</span> 处的切线方程为（　）',
+          options: [
+            '<span class="m">y=6x&minus;9</span>',
+            '<span class="m">y=6x+9</span>',
+            '<span class="m">y=3x</span>',
+            '<span class="m">y=&minus;6x+9</span>'
+          ],
+          answer: 0,
+          explain: '<span class="m">y&prime;=2x</span>，在 <span class="m">x=3</span> 处斜率为 6：<span class="m">y&minus;9=6(x&minus;3)</span>，即 <span class="m">y=6x&minus;9</span>。'
+        },
+        {
+          stem: '下列函数中，在 <span class="m">(0,+&infin;)</span> 内单调递减的是（　）',
+          options: [
+            '<span class="m">y=x<sup>3</sup></span>',
+            '<span class="m">y=<span class="op">ln</span> x</span>',
+            '<span class="m">y=e<sup>&minus;3x</sup></span>',
+            '<span class="m">y=<span class="op">cos</span> x</span>'
+          ],
+          answer: 2,
+          explain: '<span class="m">y=e<sup>&minus;3x</sup></span> 在 <span class="m">&#8477;</span> 上单调递减；<span class="m">x<sup>3</sup></span>、<span class="m"><span class="op">ln</span> x</span> 在 <span class="m">(0,+&infin;)</span> 内递增；<span class="m"><span class="op">cos</span> x</span> 在该区间内不单调。'
+        },
+        {
+          stem: '若 <span class="m">f&Prime;(x)&lt;0</span>，<span class="m">x&isin;(a,b)</span>，则曲线 <span class="m">y=f(x)</span> 在区间 <span class="m">(a,b)</span> 内（　）',
+          options: ['单调减少', '单调增加', '下凹', '上凹'],
+          answer: 2,
+          explain: '<span class="m">f&Prime;(x)&lt;0</span> 说明曲线开口向下（下凹，也称上凸）；凹凸性由二阶导数决定，与单调性无必然联系，故 A、B 不能选。'
+        },
+        {
+          stem: '微分方程 <span class="m">y&Prime;+9y&prime;+2y=0</span> 的阶数是（　）',
+          options: ['1', '2', '3', '4'],
+          answer: 1,
+          explain: '方程中出现的最高阶导数为 <span class="m">y&Prime;</span>，故为二阶微分方程。'
+        },
+        {
+          stem: '微分方程 <span class="m">x y&prime;&prime;&prime;+3x<sup>2</sup>y&Prime;+5y=0</span> 的阶数是（　）',
+          options: ['1', '2', '3', '4'],
+          answer: 2,
+          explain: '最高阶导数为 <span class="m">y&prime;&prime;&prime;</span>（系数 <span class="m">x&ne;0</span> 时确实出现），故为三阶。'
+        },
+        {
+          stem: '设 <span class="m">F(x)</span> 是 <span class="m">f(x)</span> 的一个原函数，则下列式子中<b>错误</b>的是（　）',
+          options: [
+            '<span class="m">&int;f(x)dx=F(x)+C</span>',
+            '<span class="m">(&int;f(x)dx)&prime;=f(x)</span>',
+            '<span class="m">&int;F(x)dx=f(x)</span>',
+            '<span class="m">d&int;f(x)dx=f(x)dx</span>'
+          ],
+          answer: 2,
+          explain: '<span class="m">&int;F(x)dx</span> 是 <span class="m">F(x)</span> 的原函数族，其导数应为 <span class="m">F(x)</span>，而不是 <span class="m">f(x)</span>。A、B、D 分别是基本积分公式、积分与求导互为逆运算的两种写法。'
+        },
+        {
+          stem: '<span class="m"><span class="i">&int;<span class="l"><span>&pi;/2</span><span>&minus;&pi;/2</span></span></span><span class="op">sin</span> x dx=</span>（　）',
+          options: ['<span class="m">&minus;1</span>', '<span class="m">0</span>', '<span class="m">1</span>', '<span class="m">2</span>'],
+          answer: 1,
+          explain: '<span class="m"><span class="op">sin</span> x</span> 是奇函数，在对称区间 <span class="m">[&minus;&pi;/2,&pi;/2]</span> 上积分为 0（直接计算：<span class="m">[&minus;<span class="op">cos</span> x]</span> 也为 0）。'
+        },
+        {
+          stem: '曲线 <span class="m">y<sup>2</sup>=x</span> 与直线 <span class="m">x=4</span> 围成图形的面积为（　）',
+          options: ['<span class="m"><span class="f"><span class="n">32</span><span class="d">3</span></span></span>', '<span class="m"><span class="f"><span class="n">16</span><span class="d">3</span></span></span>', '<span class="m"><span class="f"><span class="n">8</span><span class="d">3</span></span></span>', '<span class="m"><span class="f"><span class="n">4</span><span class="d">3</span></span></span>'],
+          answer: 0,
+          explain: '交点为 <span class="m">(4,&plusmn;2)</span>。取 <span class="m">y</span> 为积分变量：<span class="m">S=<span class="i">&int;<span class="l"><span>2</span><span>&minus;2</span></span></span>(4&minus;y<sup>2</sup>)dy=[4y&minus;<span class="f"><span class="n">y<sup>3</sup></span><span class="d">3</span></span>]<sub>&minus;2</sub><sup>2</sup>=2(8&minus;<span class="f"><span class="n">8</span><span class="d">3</span></span>)=<span class="f"><span class="n">32</span><span class="d">3</span></span></span>。'
+        },
+        {
+          stem: '曲线 <span class="m">y=x<sup>2</sup></span> 与直线 <span class="m">y=9</span> 围成图形的面积为（　）',
+          options: ['<span class="m">36</span>', '<span class="m"><span class="f"><span class="n">32</span><span class="d">3</span></span></span>', '<span class="m"><span class="f"><span class="n">16</span><span class="d">3</span></span></span>', '<span class="m">12</span>'],
+          answer: 0,
+          explain: '交点 <span class="m">(&plusmn;3,9)</span>。<span class="m">S=<span class="i">&int;<span class="l"><span>3</span><span>&minus;3</span></span></span>(9&minus;x<sup>2</sup>)dx=2(27&minus;9)=36</span>。'
+        }
+      ]
+    },
+    {
+      id: "s2", name: "二、填空题", note: "每题 3 分，共 30 分", type: "fill", score: 3, scored: true,
+      items: [
+        {
+          stem: '设 <span class="m">f(x)=</span><span class="cases"><span>3x，x&lt;1</span><span>4，x=1</span><span>x<sup>2</sup>+1，x&gt;1</span></span>，则 <span class="m">f(e)=</span><span class="blank"></span>',
+          accepts: ['e^2+1', 'e²+1', '1+e^2', 'e^2+1'],
+          answerHTML: '<span class="m">e<sup>2</sup>+1</span>',
+          explain: '<span class="m">e&asymp;2.718&gt;1</span>，应取第三段：<span class="m">f(e)=e<sup>2</sup>+1</span>。（易错：误取 <span class="m">3e</span>。）'
+        },
+        {
+          stem: '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;&infin;</span></span>(1+<span class="f"><span class="n">3</span><span class="d">x</span></span>)<sup>x</sup>=</span><span class="blank"></span>',
+          accepts: ['e^3', 'e³'],
+          answerHTML: '<span class="m">e<sup>3</sup></span>',
+          explain: '第二重要极限：<span class="m">(1+<span class="f"><span class="n">a</span><span class="d">x</span></span>)<sup>x</sup>&rarr;e<sup>a</sup></span>，此处 <span class="m">a=3</span>。'
+        },
+        {
+          stem: '参数方程 <span class="m">x=t<sup>2</sup></span>，<span class="m">y=t<sup>3</sup>+t</span>，则 <span class="m"><span class="f"><span class="n">dy</span><span class="d">dx</span></span>=</span><span class="blank"></span>',
+          accepts: ['(3t^2+1)/(2t)', '(3t²+1)/(2t)', '3t/2+1/(2t)', '(3t^2+1)/2t', '1/(2t)+3t/2'],
+          answerHTML: '<span class="m"><span class="f"><span class="n">3t<sup>2</sup>+1</span><span class="d">2t</span></span></span>',
+          explain: '<span class="m"><span class="f"><span class="n">dx</span><span class="d">dt</span></span>=2t</span>，<span class="m"><span class="f"><span class="n">dy</span><span class="d">dt</span></span>=3t<sup>2</sup>+1</span>，故 <span class="m"><span class="f"><span class="n">dy</span><span class="d">dx</span></span>=<span class="f"><span class="n">dy/dt</span><span class="d">dx/dt</span></span>=<span class="f"><span class="n">3t<sup>2</sup>+1</span><span class="d">2t</span></span></span>。'
+        },
+        {
+          stem: '<span class="m">f(x)=&radic;<span class="rad">x</span></span>，则 <span class="m">f&Prime;(x)=</span><span class="blank"></span>',
+          accepts: ['-1/(4x^(3/2))', '-1/(4x√x)', '-1/4x^(3/2)', '-1/(4x^(3/2))', '-1/(4x^{3/2})', '-1/(4*x^(3/2))', '-(1)/(4x^(3/2))'],
+          answerHTML: '<span class="m">&minus;<span class="f"><span class="n">1</span><span class="d">4x&radic;<span class="rad">x</span></span></span>=&minus;<span class="f"><span class="n">1</span><span class="d">4</span></span>x<sup>&minus;3/2</sup></span>',
+          explain: '<span class="m">f&prime;(x)=<span class="f"><span class="n">1</span><span class="d">2&radic;<span class="rad">x</span></span></span>=<span class="f"><span class="n">1</span><span class="d">2</span></span>x<sup>&minus;1/2</sup></span>，再求导：<span class="m">f&Prime;(x)=&minus;<span class="f"><span class="n">1</span><span class="d">4</span></span>x<sup>&minus;3/2</sup>=&minus;<span class="f"><span class="n">1</span><span class="d">4x&radic;<span class="rad">x</span></span></span></span>。'
+        },
+        {
+          stem: '曲线 <span class="m">y=2xe<sup>&minus;x</sup></span> 的单调递增区间为<span class="blank"></span>',
+          accepts: ['(-∞,1)', '(-inf,1)', '(-∞,1]', 'x<1', '(-∞，1)'],
+          answerHTML: '<span class="m">(&minus;&infin;,1)</span>',
+          explain: '<span class="m">y&prime;=2e<sup>&minus;x</sup>&minus;2xe<sup>&minus;x</sup>=2e<sup>&minus;x</sup>(1&minus;x)</span>。因 <span class="m">2e<sup>&minus;x</sup>&gt;0</span>，故 <span class="m">x&lt;1</span> 时 <span class="m">y&prime;&gt;0</span>，递增区间为 <span class="m">(&minus;&infin;,1)</span>。'
+        },
+        {
+          stem: '曲线 <span class="m">y=x<sup>5</sup>&minus;5x<sup>4</sup>+2</span> 的拐点坐标为<span class="blank"></span>',
+          accepts: ['(3,-160)', '(3,-160)', '(3，-160)', '3,-160'],
+          answerHTML: '<span class="m">(3,&minus;160)</span>',
+          explain: '<span class="m">y&Prime;=20x<sup>3</sup>&minus;60x<sup>2</sup>=20x<sup>2</sup>(x&minus;3)</span>。在 <span class="m">x=0</span> 两侧 <span class="m">y&Prime;</span> 同号（不变号，不是拐点）；在 <span class="m">x=3</span> 两侧变号，<span class="m">y(3)=243&minus;405+2=&minus;160</span>，故拐点为 <span class="m">(3,&minus;160)</span>。'
+        },
+        {
+          stem: '<span class="m"><span class="i">&int;</span><span class="f"><span class="n">1</span><span class="d">3+x</span></span>dx=</span><span class="blank"></span>',
+          accepts: ['ln|3+x|+c', 'ln(x+3)+c', 'ln|x+3|+c', 'ln(3+x)+c', 'ln|3+x|+C'],
+          answerHTML: '<span class="m"><span class="op">ln</span>|3+x|+C</span>',
+          explain: '凑微分：<span class="m"><span class="f"><span class="n">1</span><span class="d">3+x</span></span>dx=d<span class="op">ln</span>|3+x|</span>，故结果为 <span class="m"><span class="op">ln</span>|3+x|+C</span>（绝对值不可省）。'
+        },
+        {
+          stem: '<span class="m">f(x)=<span class="i">&int;<span class="l"><span>x</span><span>0</span></span></span>(3+2t<sup>2</sup>)dt</span>，则 <span class="m">f&prime;(x)=</span><span class="blank"></span>',
+          accepts: ['3+2x^2', '3+2x²', '2x^2+3', '3+2*x^2'],
+          answerHTML: '<span class="m">3+2x<sup>2</sup></span>',
+          explain: '变上限积分求导：<span class="m">f&prime;(x)</span> 就是把被积函数中的 <span class="m">t</span> 换成 <span class="m">x</span>，得 <span class="m">3+2x<sup>2</sup></span>。'
+        },
+        {
+          stem: '<span class="m"><span class="i">&int;<span class="l"><span>2</span><span>&minus;2</span></span></span>(x<sup>3</sup><span class="op">cos</span> x+3)dx=</span><span class="blank"></span>',
+          accepts: ['12'],
+          answerHTML: '<span class="m">12</span>',
+          explain: '<span class="m">x<sup>3</sup><span class="op">cos</span> x</span> 是奇函数，对称区间上积分为 0；<span class="m"><span class="i">&int;<span class="l"><span>2</span><span>&minus;2</span></span></span>3dx=3&times;4=12</span>，故结果为 12。'
+        },
+        {
+          stem: '微分方程 <span class="m"><span class="f"><span class="n">dy</span><span class="d">dx</span></span>=6x</span>，<span class="m">y(0)=2</span> 的特解为 <span class="m">y=</span><span class="blank"></span>',
+          accepts: ['3x^2+2', '3x²+2', '2+3x^2', '3*x^2+2'],
+          answerHTML: '<span class="m">3x<sup>2</sup>+2</span>',
+          explain: '积分得 <span class="m">y=3x<sup>2</sup>+C</span>，代入 <span class="m">y(0)=2</span> 得 <span class="m">C=2</span>，故 <span class="m">y=3x<sup>2</sup>+2</span>。'
+        }
+      ]
+    },
+    {
+      id: "s3", name: "三、判断题", note: "每题 3 分，共 30 分（正确打 √，错误打 ×）", type: "judge", score: 3, scored: true,
+      items: [
+        { stem: '若数列 <span class="m">{x<sub>n</sub>}</span> 收敛，则该数列一定有界。', answer: true,
+          explain: '收敛数列必有界（这是收敛的必要条件）；反之，有界数列不一定收敛，如 <span class="m">(&minus;1)<sup>n</sup></span>。' },
+        { stem: '若函数 <span class="m">f</span> 在 <span class="m">x<sub>0</sub></span> 处极限存在，则 <span class="m">f</span> 在 <span class="m">x<sub>0</sub></span> 的某去心邻域内有界。', answer: true,
+          explain: '这是极限的<b>局部有界性</b>定理：极限存在必局部有界。注意限定在去心邻域内。' },
+        { stem: '若函数在 <span class="m">x<sub>0</sub></span> 处可导，则它在该点一定连续。', answer: true,
+          explain: '可导必连续（<span class="m">f&prime;(x<sub>0</sub>)</span> 存在 &rArr; <span class="m">&Delta;y&rarr;0</span>）；反之连续不一定可导。' },
+        { stem: '若函数在 <span class="m">x<sub>0</sub></span> 处连续，则它在该点一定可导。', answer: false,
+          explain: '反例：<span class="m">f(x)=|x|</span> 在 <span class="m">x=0</span> 处连续但不可导（尖点）。' },
+        { stem: '若 <span class="m">f&Prime;(x<sub>0</sub>)=0</span>，则点 <span class="m">(x<sub>0</sub>,f(x<sub>0</sub>))</span> 一定是曲线 <span class="m">y=f(x)</span> 的拐点。', answer: false,
+          explain: '反例：<span class="m">y=x<sup>4</sup></span> 在 <span class="m">x=0</span> 处 <span class="m">y&Prime;=0</span>，但两侧凹凸性相同，不是拐点。拐点要求左右两侧二阶导数<b>变号</b>。' },
+        { stem: '用洛必达法则求极限时，若 <span class="m"><span class="f"><span class="n">f&prime;(x)</span><span class="d">g&prime;(x)</span></span></span> 的极限不存在，则原分式的极限也一定不存在。', answer: false,
+          explain: '反例：<span class="m">f(x)=x+<span class="op">sin</span> x</span>，<span class="m">g(x)=x</span>，<span class="m">f&prime;/g&prime;=1+<span class="op">cos</span> x</span> 极限不存在，但 <span class="m">f/g=1+<span class="f"><span class="n"><span class="op">sin</span> x</span><span class="d">x</span></span>&rarr;1</span>。洛必达法则“不存在”情形不能反向判断。' },
+        { stem: '若函数在闭区间 <span class="m">[a,b]</span> 上连续，则它在该区间上一定可积。', answer: true,
+          explain: '闭区间上连续是可积的<b>充分条件</b>（可积的必要条件是有界）。' },
+        { stem: '无穷大量与有界函数的乘积仍然是无穷大量。', answer: false,
+          explain: '反例：<span class="m">x<sub>n</sub>=n</span> 是无穷大量，<span class="m">y<sub>n</sub>=<span class="op">sin</span>(n&pi;)=0</span> 有界，但乘积恒为 0，不是无穷大量。' },
+        { stem: '定积分 <span class="m"><span class="i">&int;<span class="l"><span>b</span><span>a</span></span></span>f(x)dx</span> 的几何意义是曲线 <span class="m">y=f(x)</span> 与 <span class="m">x</span> 轴在 <span class="m">[a,b]</span> 上所围图形的面积。', answer: false,
+          explain: '定积分是<b>有向面积（代数和）</b>：<span class="m">f(x)&lt;0</span> 的部分计负值。只有 <span class="m">f(x)&ge;0</span> 时才等于面积。' },
+        { stem: '若 <span class="m">y<sub>1</sub>,y<sub>2</sub></span> 是二阶齐次线性微分方程的两个特解，则 <span class="m">y=C<sub>1</sub>y<sub>1</sub>+C<sub>2</sub>y<sub>2</sub></span> 一定是该方程的通解。', answer: false,
+          explain: '还必须<b>线性无关</b>。若 <span class="m">y<sub>2</sub>=k y<sub>1</sub></span>，则 <span class="m">C<sub>1</sub>y<sub>1</sub>+C<sub>2</sub>y<sub>2</sub></span> 实际只含一个任意常数，不是通解。' }
+      ]
+    },
+    {
+      id: "s4", name: "四、简答题", note: "综合演练，可展开参考解答自评", type: "short", score: 0, scored: false,
+      items: [
+        {
+          stem: '求下列极限：',
+          parts: [
+            '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span><span class="f"><span class="n">1&minus;<span class="op">cos</span>2x</span><span class="d">x<sup>2</sup></span></span></span>',
+            '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;4</span></span><span class="f"><span class="n">x<sup>2</sup>&minus;3x&minus;4</span><span class="d">x&minus;4</span></span></span>',
+            '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span><span class="f"><span class="n">e<sup>3x</sup>&minus;1</span><span class="d">x</span></span></span>',
+            '<span class="m"><span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span><span class="f"><span class="n">&radic;<span class="rad">1+x</span>&minus;1</span><span class="d">x</span></span></span>'
+          ],
+          explain: '<b>(1)</b> <span class="m">1&minus;<span class="op">cos</span>2x&sim;<span class="f"><span class="n">1</span><span class="d">2</span></span>(2x)<sup>2</sup>=2x<sup>2</sup></span>，故原式 <span class="m">=<span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span><span class="f"><span class="n">2x<sup>2</sup></span><span class="d">x<sup>2</sup></span></span>=2</span>。<br>'
+            + '<b>(2)</b> 分子分解：<span class="m">x<sup>2</sup>&minus;3x&minus;4=(x&minus;4)(x+1)</span>，约去零因子 <span class="m">x&minus;4</span> 得 <span class="m">&rarr;5</span>。<br>'
+            + '<b>(3)</b> 等价无穷小 <span class="m">e<sup>u</sup>&minus;1&sim;u</span>（<span class="m">u=3x&rarr;0</span>），故原式 <span class="m">=<span class="lp"><span class="op">lim</span><span class="s">x&rarr;0</span></span><span class="f"><span class="n">3x</span><span class="d">x</span></span>=3</span>。<br>'
+            + '<b>(4)</b> 分子有理化：<span class="m"><span class="f"><span class="n">&radic;<span class="rad">1+x</span>&minus;1</span><span class="d">x</span></span>=<span class="f"><span class="n">x</span><span class="d">x(&radic;<span class="rad">1+x</span>+1)</span></span>=<span class="f"><span class="n">1</span><span class="d">&radic;<span class="rad">1+x</span>+1</span></span>&rarr;<span class="f"><span class="n">1</span><span class="d">2</span></span></span>。'
+        },
+        {
+          stem: '求函数 <span class="m">f(x)=x<sup>3</sup>&minus;3x<sup>2</sup></span> 的单调区间与极值。',
+          explain: '<span class="m">f&prime;(x)=3x<sup>2</sup>&minus;6x=3x(x&minus;2)</span>，令 <span class="m">f&prime;(x)=0</span> 得驻点 <span class="m">x=0,2</span>。<br>'
+            + '当 <span class="m">x&lt;0</span> 时 <span class="m">f&prime;&gt;0</span>（递增）；当 <span class="m">0&lt;x&lt;2</span> 时 <span class="m">f&prime;&lt;0</span>（递减）；当 <span class="m">x&gt;2</span> 时 <span class="m">f&prime;&gt;0</span>（递增）。<br>'
+            + '故单调增区间为 <span class="m">(&minus;&infin;,0)</span> 和 <span class="m">(2,+&infin;)</span>，单调减区间为 <span class="m">(0,2)</span>；极大值 <span class="m">f(0)=0</span>，极小值 <span class="m">f(2)=8&minus;12=&minus;4</span>。'
+        },
+        {
+          stem: '求函数 <span class="m">f(x)=|x<sup>2</sup>&minus;1|</span> 在区间 <span class="m">[&minus;2,2]</span> 上的最大值与最小值。',
+          explain: '令 <span class="m">u=x<sup>2</sup></span>，当 <span class="m">x&isin;[&minus;2,2]</span> 时 <span class="m">u&isin;[0,4]</span>，于是 <span class="m">f=|u&minus;1|</span>。<br>'
+            + '在 <span class="m">u&isin;[0,4]</span> 上，<span class="m">|u&minus;1|</span> 在 <span class="m">u=1</span> 处取最小值 0，在 <span class="m">u=4</span> 处取最大值 3。<br>'
+            + '所以最大值为 <span class="m">f(&plusmn;2)=3</span>，最小值为 <span class="m">f(&plusmn;1)=0</span>。（比较法：端点 <span class="m">&plusmn;2</span> 与驻点 <span class="m">0,&plusmn;1</span> 处的函数值 <span class="m">3,3,1,0,0</span>）'
+        },
+        {
+          stem: '求下列不定积分：',
+          parts: [
+            '<span class="m"><span class="i">&int;</span>x e<sup>3x</sup>dx</span>',
+            '<span class="m"><span class="i">&int;</span><span class="f"><span class="n">&radic;<span class="rad">x</span></span><span class="d">3+&radic;<span class="rad">x</span></span></span>dx</span>',
+            '<span class="m"><span class="i">&int;</span><span class="f"><span class="n">x</span><span class="d">4+x<sup>2</sup></span></span>dx</span>',
+            '<span class="m"><span class="i">&int;</span>x<span class="op">cos</span> x dx</span>'
+          ],
+          explain: '<b>(1)</b> 分部积分：令 <span class="m">u=x, dv=e<sup>3x</sup>dx</span>，则 <span class="m">&int;xe<sup>3x</sup>dx=<span class="f"><span class="n">x</span><span class="d">3</span></span>e<sup>3x</sup>&minus;<span class="f"><span class="n">1</span><span class="d">3</span></span>&int;e<sup>3x</sup>dx=<span class="f"><span class="n">x</span><span class="d">3</span></span>e<sup>3x</sup>&minus;<span class="f"><span class="n">1</span><span class="d">9</span></span>e<sup>3x</sup>+C</span>。<br>'
+            + '<b>(2)</b> 令 <span class="m">t=&radic;<span class="rad">x</span></span>，则 <span class="m">x=t<sup>2</sup>, dx=2tdt</span>：原式 <span class="m">=2&int;<span class="f"><span class="n">t<sup>2</sup></span><span class="d">t+3</span></span>dt=2&int;(t&minus;3+<span class="f"><span class="n">9</span><span class="d">t+3</span></span>)dt=t<sup>2</sup>&minus;6t+18<span class="op">ln</span>(t+3)+C</span> <span class="m">=x&minus;6&radic;<span class="rad">x</span>+18<span class="op">ln</span>(&radic;<span class="rad">x</span>+3)+C</span>。<br>'
+            + '<b>(3)</b> 凑微分：<span class="m">xdx=<span class="f"><span class="n">1</span><span class="d">2</span></span>d(4+x<sup>2</sup>)</span>，故原式 <span class="m">=<span class="f"><span class="n">1</span><span class="d">2</span></span><span class="op">ln</span>(4+x<sup>2</sup>)+C</span>。<br>'
+            + '<b>(4)</b> 分部积分两次得 <span class="m">&int;x<span class="op">cos</span> x dx=x<span class="op">sin</span> x&minus;&int;<span class="op">sin</span> x dx=x<span class="op">sin</span> x+<span class="op">cos</span> x+C</span>。'
+        },
+        {
+          stem: '求下列定积分：',
+          parts: [
+            '<span class="m"><span class="i">&int;<span class="l"><span>1</span><span>0</span></span></span>2x e<sup>x<sup>2</sup></sup>dx</span>',
+            '<span class="m"><span class="i">&int;<span class="l"><span>e</span><span>1</span></span></span><span class="op">ln</span> x dx</span>',
+            '<span class="m"><span class="i">&int;<span class="l"><span>1</span><span>&minus;1</span></span></span>(x<sup>3</sup>+1)dx</span>',
+            '<span class="m"><span class="i">&int;<span class="l"><span>1</span><span>0</span></span></span>(3x<sup>2</sup>+x)dx</span>'
+          ],
+          explain: '<b>(1)</b> 令 <span class="m">u=x<sup>2</sup></span>，<span class="m">2xdx=du</span>：原式 <span class="m">=<span class="i">&int;<span class="l"><span>1</span><span>0</span></span></span>e<sup>u</sup>du=e&minus;1</span>。<br>'
+            + '<b>(2)</b> 分部积分：<span class="m">&int;<span class="op">ln</span> x dx=x<span class="op">ln</span> x&minus;x</span>，故原式 <span class="m">=[x<span class="op">ln</span> x&minus;x]<sub>1</sub><sup>e</sup>=(e&minus;e)&minus;(0&minus;1)=1</span>。<br>'
+            + '<b>(3)</b> 奇偶性：<span class="m">&int;<span class="l"><span>1</span><span>&minus;1</span></span>x<sup>3</sup>dx=0</span>，<span class="m">&int;<span class="l"><span>1</span><span>&minus;1</span></span>1dx=2</span>，故原式 <span class="m">=2</span>。<br>'
+            + '<b>(4)</b> 原式 <span class="m">=[x<sup>3</sup>+<span class="f"><span class="n">x<sup>2</sup></span><span class="d">2</span></span>]<sub>0</sub><sup>1</sup>=1+<span class="f"><span class="n">1</span><span class="d">2</span></span>=<span class="f"><span class="n">3</span><span class="d">2</span></span></span>。'
+        },
+        {
+          stem: '求微分方程 <span class="m">y&prime;+y=e<sup>3x</sup></span> 的通解。',
+          explain: '一阶线性方程 <span class="m">y&prime;+P(x)y=Q(x)</span>，<span class="m">P=1, Q=e<sup>3x</sup></span>。<br>'
+            + '积分因子 <span class="m">e<sup>&int;P dx</sup>=e<sup>x</sup></span>，两边同乘：<span class="m">(ye<sup>x</sup>)&prime;=e<sup>4x</sup></span>。<br>'
+            + '积分得 <span class="m">ye<sup>x</sup>=<span class="f"><span class="n">1</span><span class="d">4</span></span>e<sup>4x</sup>+C</span>，故通解 <span class="m">y=<span class="f"><span class="n">1</span><span class="d">4</span></span>e<sup>3x</sup>+Ce<sup>&minus;x</sup></span>。'
+        },
+        {
+          stem: '求微分方程 <span class="m">y&prime;&minus;2y=3xe<sup>2x</sup></span> 满足条件 <span class="m">y(0)=1</span> 的特解。',
+          explain: '一阶线性方程，<span class="m">P=&minus;2, Q=3xe<sup>2x</sup></span>。<br>'
+            + '积分因子 <span class="m">e<sup>&minus;2x</sup></span>，两边同乘：<span class="m">(ye<sup>&minus;2x</sup>)&prime;=3x</span>。<br>'
+            + '积分得 <span class="m">ye<sup>&minus;2x</sup>=<span class="f"><span class="n">3</span><span class="d">2</span></span>x<sup>2</sup>+C</span>，即 <span class="m">y=(<span class="f"><span class="n">3</span><span class="d">2</span></span>x<sup>2</sup>+C)e<sup>2x</sup></span>。<br>'
+            + '代入 <span class="m">y(0)=1</span> 得 <span class="m">C=1</span>，故特解 <span class="m">y=(<span class="f"><span class="n">3</span><span class="d">2</span></span>x<sup>2</sup>+1)e<sup>2x</sup></span>。'
+        }
+      ]
+    }
+  ]
+};
+
+/* ============ 工具 ============ */
+const KEY = "gs1-paperB-v1";
+const QMAP = {};
+let state = { ans: {}, marked: {}, startAt: Date.now() };
+
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const s = JSON.parse(raw);
+    state = Object.assign(state, s);
+    if (!state.ans) state.ans = {};
+    if (!state.marked) state.marked = {};
+    if (!state.startAt) state.startAt = Date.now();
+  }
+} catch (e) { /* ignore */ }
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+function normalize(s) {
+  return String(s)
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[（]/g, "(").replace(/[）]/g, ")")
+    .replace(/[，、]/g, ",")
+    .replace(/[−–—]/g, "-")
+    .replace(/\*/g, "")
+    .replace(/\\?\{|\}/g, "")
+    .replace(/²/g, "^2").replace(/³/g, "^3")
+    .replace(/√/g, "sqrt");
+}
+function normalizeLoose(s) {
+  // 允许 1/(4x√x) 与 1/(4x^(3/2)) 等写法互通：把 sqrtx 视为 x^(1/2)
+  return normalize(s).replace(/sqrtx/g, "x^(1/2)").replace(/sqrt\(x\)/g, "x^(1/2)");
+}
+function fillMatch(q, val) {
+  const n1 = normalize(val), n2 = normalizeLoose(val);
+  return (q.accepts || []).some(function (a) {
+    return normalize(a) === n1 || normalizeLoose(a) === n2;
+  });
+}
+
+/* ============ 渲染 ============ */
+const paper = document.getElementById("paper");
+
+function renderChoice(q, qid, no) {
+  const opts = q.options.map(function (o, i) {
+    return '<button class="opt" type="button" data-val="' + i + '"><span class="k">' + "ABCD"[i] + '</span><span class="v">' + o + "</span></button>";
+  }).join("");
+  return '<article class="q" data-qid="' + qid + '" data-type="choice">'
+    + '<div class="q-head"><span class="q-no">' + no + '</span><div class="q-stem">' + q.stem + '</div>'
+    + '<button class="star" type="button" aria-label="标记待复习" title="标记待复习">★</button></div>'
+    + '<div class="opts">' + opts + '</div>'
+    + '<div class="fb"></div>'
+    + '<div class="reveal"><b>解析</b>　' + q.explain + '</div>'
+    + "</article>";
+}
+
+function renderJudge(q, qid, no) {
+  return '<article class="q" data-qid="' + qid + '" data-type="judge">'
+    + '<div class="q-head"><span class="q-no">' + no + '</span><div class="q-stem">' + q.stem + '</div>'
+    + '<button class="star" type="button" aria-label="标记待复习" title="标记待复习">★</button></div>'
+    + '<div class="judge">'
+    + '<button class="opt" type="button" data-val="1"><span class="k">√</span><span class="v">正确</span></button>'
+    + '<button class="opt" type="button" data-val="0"><span class="k">×</span><span class="v">错误</span></button>'
+    + "</div>"
+    + '<div class="fb"></div>'
+    + '<div class="reveal"><b>解析</b>　' + q.explain + '</div>'
+    + "</article>";
+}
+
+function renderFill(q, qid, no) {
+  return '<article class="q" data-qid="' + qid + '" data-type="fill">'
+    + '<div class="q-head"><span class="q-no">' + no + '</span><div class="q-stem">' + q.stem + '</div>'
+    + '<button class="star" type="button" aria-label="标记待复习" title="标记待复习">★</button></div>'
+    + '<div class="fillrow"><input class="fill-in" type="text" autocomplete="off" spellcheck="false" placeholder="在此输入答案，按 Enter 检查"></div>'
+    + '<div class="actions"><button class="mini-btn solid" type="button" data-act="check">检查</button>'
+    + '<button class="mini-btn" type="button" data-act="reveal">看答案</button></div>'
+    + '<div class="fb"></div>'
+    + '<div class="reveal"><div class="ansline"><b>参考答案</b><span>' + q.answerHTML + '</span></div><div><b>解析</b>　' + q.explain + "</div></div>"
+    + "</article>";
+}
+
+function renderShort(q, qid, no) {
+  let body = "";
+  if (q.parts) {
+    body = '<div class="parts">' + q.parts.map(function (p, i) {
+      return '<div class="part"><span class="pl">(' + (i + 1) + ')</span><span>' + p + "</span></div>";
+    }).join("") + "</div>";
+  }
+  return '<article class="q" data-qid="' + qid + '" data-type="short">'
+    + '<div class="q-head"><span class="q-no">' + no + '</span><div class="q-stem">' + q.stem + '</div>'
+    + '<button class="star" type="button" aria-label="标记待复习" title="标记待复习">★</button></div>'
+    + body
+    + '<div class="actions" style="margin-left:37px"><button class="mini-btn" type="button" data-act="reveal">展开参考解答</button></div>'
+    + '<div class="reveal sol"><b>参考解答</b><br>' + q.explain + "</div>"
+    + "</article>";
+}
+
+PAPER.sections.forEach(function (sec) {
+  const wrap = document.createElement("section");
+  wrap.className = "section";
+  wrap.id = sec.id;
+  wrap.innerHTML = '<div class="sec-head"><h2>' + sec.name + '</h2><span class="sec-note">' + sec.note + "</span></div>";
+  const list = document.createElement("div");
+  list.className = "qlist";
+  sec.items.forEach(function (q, i) {
+    const qid = sec.id + "-" + i;
+    q.type = sec.type;
+    QMAP[qid] = q;
+    let html;
+    if (sec.type === "choice") html = renderChoice(q, qid, i + 1);
+    else if (sec.type === "judge") html = renderJudge(q, qid, i + 1);
+    else if (sec.type === "fill") html = renderFill(q, qid, i + 1);
+    else html = renderShort(q, qid, i + 1);
+    list.insertAdjacentHTML("beforeend", html);
+  });
+  wrap.appendChild(list);
+  paper.appendChild(wrap);
+});
+
+/* ============ 侧栏导航 ============ */
+const nav = document.getElementById("nav");
+PAPER.sections.forEach(function (sec) {
+  const a = document.createElement("a");
+  a.href = "#" + sec.id;
+  a.innerHTML = sec.name + '<span class="cnt" data-sec="' + sec.id + '">0/' + sec.items.length + "</span>";
+  nav.appendChild(a);
+});
+
+/* ============ 状态同步 ============ */
+function applyQ(el) {
+  const qid = el.dataset.qid;
+  const q = QMAP[qid];
+  const a = state.ans[qid];
+
+  el.classList.toggle("marked", !!state.marked[qid]);
+
+  if (q.type === "choice" || q.type === "judge") {
+    const correctVal = String(q.type === "judge" ? (q.answer ? 1 : 0) : q.answer);
+    el.querySelectorAll(".opt").forEach(function (b) {
+      const v = b.dataset.val;
+      b.classList.toggle("picked", !!a && v === String(a.v));
+      b.classList.toggle("right", !!a && v === correctVal);
+      b.classList.toggle("wrong", !!a && v === String(a.v) && v !== correctVal);
+    });
+    const fb = el.querySelector(".fb");
+    if (a) {
+      fb.className = "fb " + (a.ok ? "ok" : "bad");
+      fb.innerHTML = a.ok
+        ? "✓ 回答正确"
+        : "✗ 回答错误，正确答案是 <b>" + (q.type === "judge" ? (q.answer ? "正确 √" : "错误 ×") : "ABCD"[q.answer]) + "</b>";
+      if (!a.ok) el.querySelector(".reveal").classList.add("open");
+    } else {
+      fb.className = "fb";
+      fb.innerHTML = "";
+    }
+  } else if (q.type === "fill") {
+    const inp = el.querySelector(".fill-in");
+    const val = a ? a.v : "";
+    if (inp.value !== val) inp.value = val;
+    inp.classList.toggle("ok", !!a && a.ok);
+    inp.classList.toggle("bad", !!a && !a.ok);
+    const fb = el.querySelector(".fb");
+    if (a) {
+      fb.className = "fb " + (a.ok ? "ok" : "bad");
+      fb.innerHTML = a.ok ? "✓ 正确" : "✗ 还不对，可点“看答案”对照解析";
+      if (!a.ok) el.querySelector(".reveal").classList.add("open");
+    } else {
+      fb.className = "fb";
+      fb.innerHTML = "";
+    }
+  }
+}
+
+function applyAll() {
+  document.querySelectorAll(".q").forEach(applyQ);
+  updateStats();
+}
+
+function updateStats() {
+  let score = 0, answered = 0, total = 0;
+  const perSec = {};
+  PAPER.sections.forEach(function (sec) {
+    perSec[sec.id] = 0;
+    sec.items.forEach(function (q, i) {
+      const qid = sec.id + "-" + i;
+      const a = state.ans[qid];
+      if (a) perSec[sec.id] += 1;
+      if (sec.scored) {
+        total += 1;
+        if (a) { answered += 1; if (a.ok) score += sec.score; }
+      }
+    });
+  });
+  document.getElementById("score").textContent = score;
+  document.getElementById("progtxt").textContent = answered + " / " + total + " 题";
+  document.getElementById("progbar").style.width = (total ? (answered / total * 100) : 0) + "%";
+
+  document.querySelectorAll("[data-sec]").forEach(function (el) {
+    const sec = PAPER.sections.find(function (s) { return s.id === el.dataset.sec; });
+    el.textContent = perSec[sec.id] + "/" + sec.items.length;
+    el.parentElement.classList.toggle("done", perSec[sec.id] === sec.items.length);
+  });
+}
+
+/* ============ 交互 ============ */
+paper.addEventListener("click", function (e) {
+  const star = e.target.closest(".star");
+  if (star) {
+    const el = star.closest(".q");
+    const qid = el.dataset.qid;
+    state.marked[qid] = !state.marked[qid];
+    save();
+    applyQ(el);
+    updateStats();
+    return;
+  }
+
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    const el = opt.closest(".q");
+    const qid = el.dataset.qid;
+    const q = QMAP[qid];
+    const v = opt.dataset.val;
+    const ok = q.type === "judge" ? (String(q.answer ? 1 : 0) === v) : String(q.answer) === v;
+    state.ans[qid] = { v: q.type === "judge" ? Number(v) : Number(v), ok: ok };
+    save();
+    applyQ(el);
+    updateStats();
+    return;
+  }
+
+  const btn = e.target.closest(".mini-btn");
+  if (btn) {
+    const el = btn.closest(".q");
+    const qid = el.dataset.qid;
+    const q = QMAP[qid];
+    if (btn.dataset.act === "check") {
+      const inp = el.querySelector(".fill-in");
+      const val = inp.value.trim();
+      if (!val) { inp.focus(); return; }
+      const ok = fillMatch(q, val);
+      state.ans[qid] = { v: val, ok: ok };
+      save();
+      applyQ(el);
+      updateStats();
+    } else if (btn.dataset.act === "reveal") {
+      const r = el.querySelector(".reveal");
+      r.classList.toggle("open");
+      btn.textContent = r.classList.contains("open") ? "收起解答" : (q.type === "fill" ? "看答案" : "展开参考解答");
+    }
+    return;
+  }
+});
+
+paper.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && e.target.classList.contains("fill-in")) {
+    e.preventDefault();
+    const el = e.target.closest(".q");
+    const q = QMAP[el.dataset.qid];
+    const val = e.target.value.trim();
+    if (!val) return;
+    const ok = fillMatch(q, val);
+    state.ans[el.dataset.qid] = { v: val, ok: ok };
+    save();
+    applyQ(el);
+    updateStats();
+  }
+});
+
+/* 计时 */
+function tick() {
+  const s = Math.max(0, Math.floor((Date.now() - state.startAt) / 1000));
+  const m = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  document.getElementById("timer").textContent = m + ":" + ss;
+}
+setInterval(tick, 1000);
+tick();
+
+/* 只看标星 */
+document.getElementById("onlyMarked").addEventListener("change", function (e) {
+  document.body.classList.toggle("filter-marked", e.target.checked);
+});
+
+/* 打印 */
+document.getElementById("printBtn").addEventListener("click", function () {
+  document.body.classList.remove("print-blank");
+  window.print();
+});
+document.getElementById("printBlankBtn").addEventListener("click", function () {
+  document.body.classList.add("print-blank");
+  window.print();
+  setTimeout(function () { document.body.classList.remove("print-blank"); }, 600);
+});
+
+/* 重置 */
+document.getElementById("resetBtn").addEventListener("click", function () {
+  if (confirm("确定要清空本卷的全部作答记录并重新开始吗？")) {
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    location.reload();
+  }
+});
+
+applyAll();
+</script>
+</body>
+</html>
